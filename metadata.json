@@ -1,0 +1,6 @@
+{
+  "name": "L'Impiccato — Il Patibolo",
+  "description": "Gioco dell'impiccato a tutto schermo in atmosfera macabra con migliaia di parole italiane e sagoma umana realistica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

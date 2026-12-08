@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #08090c;
+    color: #e7e2d8;
+    overflow: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes slow-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes impact-sway {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-4.5deg);
+  }
+  45% {
+    transform: rotate(3.6deg);
+  }
+  70% {
+    transform: rotate(-2.1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fog-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-3%, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(3%, -1.5%, 0) scale(1.08);
+  }
+}
+
+@keyframes fog-drift-b {
+  0%,
+  100% {
+    transform: translate3d(3%, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-4%, 1.5%, 0) scale(1.02);
+  }
+}
+
+@keyframes backdrop-pan {
+  0%,
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.6%, 0);
+  }
+}
+
+@keyframes letter-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slow-sway {
+  animation: slow-sway 5.8s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+
+.animate-impact-sway {
+  animation: impact-sway 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 0%;
+}
+
+.animate-fog-a {
+  animation: fog-drift-a 22s ease-in-out infinite;
+}
+
+.animate-fog-b {
+  animation: fog-drift-b 28s ease-in-out infinite;
+}
+
+.animate-backdrop-pan {
+  animation: backdrop-pan 32s ease-in-out infinite;
+}
+
+.animate-letter-reveal {
+  animation: letter-reveal 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-sway,
+  .animate-impact-sway,
+  .animate-fog-a,
+  .animate-fog-b,
+  .animate-backdrop-pan,
+  .animate-letter-reveal {
+    animation: none !important;
+  }
+}
